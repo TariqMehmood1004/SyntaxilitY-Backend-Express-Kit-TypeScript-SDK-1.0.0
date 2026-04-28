@@ -1,0 +1,43 @@
+{
+  "name": "syntaxilitybackendexpresskit",
+  "version": "1.0.0",
+  "description": "## **Global Variables:**  Please create and assign all the KEY-VALUE in global environment.  - **IP:** PLC will provide us      - **BASE_URL:** http://{{IP}}:8084/openapi/v1      - **SIGN:** PLC will provide us the token for accessing the APIs which are provided to us.       ## **API List Error in response body:**  | **Code** | **Message** |   | 1000 | Success |   | 1001 | Request Parameter Error |   | 1006 | Service Busy |   | 1009 | Invalid token |   | 1022 | Signature errorx0; |  ---  **NOTIFICATIONS EVENTS**  **\\[New Notification\\]**  socket.on(\"notifications:new\", (data) => console.log(\"see all the new created notifications:\", data));  **\\[New Bulk Notifications\\]**  socket.on(\"notifications:bulk_new\", (data) => console.log(\"see all the new created notifications:\", data));",
+  "source": "./src/index.ts",
+  "main": "./dist/index.js",
+  "module": "./dist/index.mjs",
+  "browser": "./dist/index.js",
+  "unpkg": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "test": "tsc --noEmit",
+    "build": "tsup-node src/index.ts --format cjs,esm --dts --clean",
+    "prepublishOnly": "chmod +x ./scripts/prepublish.sh && ./scripts/prepublish.sh && npm run build",
+    "test-example": "cd examples && tsc --noEmit"
+  },
+  "keywords": [
+    "typescript",
+    "sdk",
+    "api",
+    "client"
+  ],
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "author": "",
+  "devDependencies": {
+    "typescript": "5.3.3",
+    "@types/node": "^22.14.0",
+    "tsup": "^6.7.0"
+  },
+  "dependencies": {
+    "zod": "3.22.0"
+  },
+  "exports": {
+    ".": {
+      "require": "./dist/index.js",
+      "import": "./dist/index.mjs",
+      "types": "./dist/index.d.ts"
+    }
+  }
+}

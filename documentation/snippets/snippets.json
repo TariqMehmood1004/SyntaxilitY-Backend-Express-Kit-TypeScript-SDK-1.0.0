@@ -1,0 +1,57 @@
+{
+  "endpoints": {
+    "/api/v1.0/roles": {
+      "post": "import { SyntaxilitYBackendExpressKit } from 'syntaxilitybackendexpresskit';\n\n(async () => {\n  const syntaxilitYBackendExpressKit = new SyntaxilitYBackendExpressKit({\n\tapiKey: 'YOUR_API_KEY',\n});\n\n  const input = {};\n\n  const data = await syntaxilitYBackendExpressKit.roles.post(input);\n\n  console.log(data);\n})();\n",
+      "get": "import { SyntaxilitYBackendExpressKit } from 'syntaxilitybackendexpresskit';\n\n(async () => {\n  const syntaxilitYBackendExpressKit = new SyntaxilitYBackendExpressKit({\n\tapiKey: 'YOUR_API_KEY',\n});\n\n  const data = await syntaxilitYBackendExpressKit.roles.get_();\n\n  console.log(data);\n})();\n"
+    },
+    "/api/v1.0/roles/1": {
+      "put": "import { RolesPutRequest, SyntaxilitYBackendExpressKit } from 'syntaxilitybackendexpresskit';\n\n(async () => {\n  const syntaxilitYBackendExpressKit = new SyntaxilitYBackendExpressKit({\n\tapiKey: 'YOUR_API_KEY',\n});\n\n  \n  const rolesPutRequest: RolesPutRequest = {\t\n    name: \"Manager\"\n  };\n\n  const data = await syntaxilitYBackendExpressKit.roles.put(rolesPutRequest);\n\n  console.log(data);\n})();\n",
+      "delete": "import { SyntaxilitYBackendExpressKit } from 'syntaxilitybackendexpresskit';\n\n(async () => {\n  const syntaxilitYBackendExpressKit = new SyntaxilitYBackendExpressKit({\n\tapiKey: 'YOUR_API_KEY',\n});\n\n  const data = await syntaxilitYBackendExpressKit.roles.delete_();\n\n  console.log(data);\n})();\n"
+    },
+    "/api/v1.0/users": {
+      "get": "import { SyntaxilitYBackendExpressKit } from 'syntaxilitybackendexpresskit';\n\n(async () => {\n  const syntaxilitYBackendExpressKit = new SyntaxilitYBackendExpressKit({\n\tapiKey: 'YOUR_API_KEY',\n});\n\n  const data = await syntaxilitYBackendExpressKit.users.get_();\n\n  console.log(data);\n})();\n",
+      "post": "import { PostRequest, SyntaxilitYBackendExpressKit } from 'syntaxilitybackendexpresskit';\n\n(async () => {\n  const syntaxilitYBackendExpressKit = new SyntaxilitYBackendExpressKit({\n\tapiKey: 'YOUR_API_KEY',\n});\n\n  \n  const postRequest: PostRequest = {\t\n    username: \"test\",\n    email: \"test@gmail.com\",\n    password: \"mypassword123\",\n    roleId: 2\n  };\n\n  const data = await syntaxilitYBackendExpressKit.users.post(postRequest);\n\n  console.log(data);\n})();\n"
+    },
+    "/api/v1.0/users/8": {
+      "put": "import { SyntaxilitYBackendExpressKit, UsersPutRequest } from 'syntaxilitybackendexpresskit';\n\n(async () => {\n  const syntaxilitYBackendExpressKit = new SyntaxilitYBackendExpressKit({\n\tapiKey: 'YOUR_API_KEY',\n});\n\n  \n  const usersPutRequest: UsersPutRequest = {\t\n    username: \"test\",\n    email: \"test@example.com\",\n    password: \"mypassword@123\",\n    roleId: 2\n  };\n\n  const data = await syntaxilitYBackendExpressKit.users.put(usersPutRequest);\n\n  console.log(data);\n})();\n"
+    },
+    "/api/v1.0/users/6": {
+      "delete": "import { SyntaxilitYBackendExpressKit } from 'syntaxilitybackendexpresskit';\n\n(async () => {\n  const syntaxilitYBackendExpressKit = new SyntaxilitYBackendExpressKit({\n\tapiKey: 'YOUR_API_KEY',\n});\n\n  const data = await syntaxilitYBackendExpressKit.users.delete_();\n\n  console.log(data);\n})();\n"
+    },
+    "/api/v1.0/auth/login": {
+      "post": "import { LoginRequest, SyntaxilitYBackendExpressKit } from 'syntaxilitybackendexpresskit';\n\n(async () => {\n  const syntaxilitYBackendExpressKit = new SyntaxilitYBackendExpressKit({\n\tapiKey: 'YOUR_API_KEY',\n});\n\n  \n  const loginRequest: LoginRequest = {\t\n    email: \"test@gmail.com\",\n    password: \"mypassword123\"\n  };\n\n  const data = await syntaxilitYBackendExpressKit.authenticationAuthorization.login(loginRequest);\n\n  console.log(data);\n})();\n"
+    },
+    "/api/v1.0/auth/logout": {
+      "post": "import { SyntaxilitYBackendExpressKit } from 'syntaxilitybackendexpresskit';\n\n(async () => {\n  const syntaxilitYBackendExpressKit = new SyntaxilitYBackendExpressKit({\n\tapiKey: 'YOUR_API_KEY',\n});\n\n  const data = await syntaxilitYBackendExpressKit.authenticationAuthorization.logout();\n\n  console.log(data);\n})();\n"
+    },
+    "/api/v1.0/users/activate-deactivate/7": {
+      "put": "import { SyntaxilitYBackendExpressKit } from 'syntaxilitybackendexpresskit';\n\n(async () => {\n  const syntaxilitYBackendExpressKit = new SyntaxilitYBackendExpressKit({\n\tapiKey: 'YOUR_API_KEY',\n});\n\n  const data = await syntaxilitYBackendExpressKit.authenticationAuthorization.userActivateDeActivate();\n\n  console.log(data);\n})();\n"
+    },
+    "/api/v1.0/auth": {
+      "get": "import { SyntaxilitYBackendExpressKit } from 'syntaxilitybackendexpresskit';\n\n(async () => {\n  const syntaxilitYBackendExpressKit = new SyntaxilitYBackendExpressKit({\n\tapiKey: 'YOUR_API_KEY',\n});\n\n  const data = await syntaxilitYBackendExpressKit.authenticationAuthorization.checkCurrentAuth();\n\n  console.log(data);\n})();\n"
+    },
+    "/api/v1.0/token/refresh": {
+      "post": "import { RefreshTokenRequest, SyntaxilitYBackendExpressKit } from 'syntaxilitybackendexpresskit';\n\n(async () => {\n  const syntaxilitYBackendExpressKit = new SyntaxilitYBackendExpressKit({\n\tapiKey: 'YOUR_API_KEY',\n});\n\n  \n  const refreshTokenRequest: RefreshTokenRequest = {\t\n    refreshToken: \"{{TOKEN}}\"\n  };\n\n  const data = await syntaxilitYBackendExpressKit.tokenization.refreshToken(refreshTokenRequest);\n\n  console.log(data);\n})();\n"
+    },
+    "/api/v1.0/notifications/unread": {
+      "get": "import { SyntaxilitYBackendExpressKit } from 'syntaxilitybackendexpresskit';\n\n(async () => {\n  const syntaxilitYBackendExpressKit = new SyntaxilitYBackendExpressKit({\n\tapiKey: 'YOUR_API_KEY',\n});\n\n  const data = await syntaxilitYBackendExpressKit.notifications.getAllUnreadNotifications({\n      page: \"1\",\n      limit: \"30\",\n      search: \"title or message\",\n  });\n\n  console.log(data);\n})();\n"
+    },
+    "/api/v1.0/notifications/read": {
+      "get": "import { SyntaxilitYBackendExpressKit } from 'syntaxilitybackendexpresskit';\n\n(async () => {\n  const syntaxilitYBackendExpressKit = new SyntaxilitYBackendExpressKit({\n\tapiKey: 'YOUR_API_KEY',\n});\n\n  const data = await syntaxilitYBackendExpressKit.notifications.getAllReadNotifications({\n      page: \"1\",\n      limit: \"30\",\n      search: \"search\",\n  });\n\n  console.log(data);\n})();\n",
+      "put": "import { SyntaxilitYBackendExpressKit } from 'syntaxilitybackendexpresskit';\n\n(async () => {\n  const syntaxilitYBackendExpressKit = new SyntaxilitYBackendExpressKit({\n\tapiKey: 'YOUR_API_KEY',\n});\n\n  const data = await syntaxilitYBackendExpressKit.notifications.readNotification({\n      notificationId: \"1\",\n  });\n\n  console.log(data);\n})();\n"
+    },
+    "/api/v1.0/jazzcash/pay": {
+      "post": "import { PayRequest, SyntaxilitYBackendExpressKit } from 'syntaxilitybackendexpresskit';\n\n(async () => {\n  const syntaxilitYBackendExpressKit = new SyntaxilitYBackendExpressKit({\n\tapiKey: 'YOUR_API_KEY',\n});\n\n  \n  const payRequest: PayRequest = {\t\n    amount: 100,\n    currency: \"PKR\",\n    returnUrl: \"http://localhost:5000/api/v1.0/jazzcash/callback\",\n    customerMobile: \"032838848548\",\n    customerEmail: \"jhbbjch@gmail.com\"\n  };\n\n  const data = await syntaxilitYBackendExpressKit.jazzcash.pay(payRequest);\n\n  console.log(data);\n})();\n"
+    },
+    "/api/v1.0/ocean-payment/create-payment": {
+      "post": "import { CreatePaymentRequest, SyntaxilitYBackendExpressKit } from 'syntaxilitybackendexpresskit';\n\n(async () => {\n  const syntaxilitYBackendExpressKit = new SyntaxilitYBackendExpressKit({\n\tapiKey: 'YOUR_API_KEY',\n});\n\n  \n  const createPaymentRequest: CreatePaymentRequest = {\t\n    orderNumber: \"ORDER_123456\",\n    amount: \"100.00\",\n    currency: \"USD\",\n    firstName: \"John\",\n    lastName: \"Doe\",\n    email: \"john.doe@example.com\",\n    phone: \"+1234567890\",\n    city: \"New York\",\n    address: \"123 Main Street\",\n    zip: \"10001\",\n    productName: \"Sample Product\"\n  };\n\n  const data = await syntaxilitYBackendExpressKit.oceanPayment.createPayment(createPaymentRequest);\n\n  console.log(data);\n})();\n"
+    }
+  },
+  "example": "import { SyntaxilitYBackendExpressKit } from 'syntaxilitybackendexpresskit';\n\n(async () => {\n  const syntaxilitYBackendExpressKit = new SyntaxilitYBackendExpressKit({\n\tapiKey: 'YOUR_API_KEY',\n});\n\n  const data = await syntaxilitYBackendExpressKit.roles.get_();\n\n  console.log(data);\n})();\n",
+  "authentication": {
+    "apiKey": {
+      "constructor": "const sdk = new SyntaxilitYBackendExpressKit({ apiKey: 'YOUR_API_KEY' });",
+      "setter": "const sdk = new SyntaxilitYBackendExpressKit();\nsdk.apiKey = 'YOUR_API_KEY';"
+    }
+  }
+}
